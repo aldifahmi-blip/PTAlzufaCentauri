@@ -104,115 +104,121 @@ export function HomePage({ onNavigate, onOpenContact }: HomePageProps) {
             <div className="lg:col-span-6 flex">
               <div className="w-full bg-white border border-slate-200 rounded p-6 sm:p-8 flex flex-col justify-between shadow-xs">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="border-b border-slate-100 pb-3">
                     <span className="font-display text-sm font-semibold tracking-wider text-[#1F4BA5]">
                       SKEMATIK TATA LETAK FASILITAS
-                    </span>
-                    <span className="text-xs font-mono tabular-nums text-[#C8102E] font-semibold">
-                      Sejak 2010
                     </span>
                   </div>
 
                   {/* Crisp Architectural Floorplan SVG */}
                   <div className="bg-slate-50 border border-slate-200 rounded p-4">
                     <svg
-                      viewBox="0 0 360 210"
+                      viewBox="0 0 440 230"
                       className="w-full h-auto"
                       role="img"
                       aria-label="Diagram konseptual tata letak fasilitas industri minimalis"
                     >
                       {/* Outer factory perimeter */}
                       <rect
-                        x="12"
-                        y="12"
-                        width="336"
-                        height="186"
+                        x="14"
+                        y="14"
+                        width="412"
+                        height="202"
                         fill="#FFFFFF"
                         stroke="#1F4BA5"
                         strokeWidth="2"
                       />
+
                       {/* Storage I */}
                       <rect
-                        x="24"
-                        y="24"
-                        width="82"
-                        height="72"
+                        x="28"
+                        y="28"
+                        width="104"
+                        height="80"
                         fill="#EFF6FF"
                         stroke="#1F4BA5"
                         strokeWidth="1.2"
                       />
-                      <text x="34" y="46" fill="#1F4BA5" fontSize="9.5" fontWeight="700">
+                      <text x="80" y="50" textAnchor="middle" fill="#1F4BA5" fontSize="9.5" fontWeight="700">
                         STORAGE I
                       </text>
-                      <text x="34" y="62" fill="#334155" fontSize="9">
+                      <text x="80" y="68" textAnchor="middle" fill="#334155" fontSize="9">
                         Bahan Baku
                       </text>
-                      <text x="34" y="75" fill="#64748B" fontSize="8">
+                      <text x="80" y="81" textAnchor="middle" fill="#64748B" fontSize="8.5">
                         &amp; Subcontract
-                      </text>
-
-                      {/* Main Production Line */}
-                      <rect
-                        x="124"
-                        y="24"
-                        width="136"
-                        height="112"
-                        fill="#F8FAFC"
-                        stroke="#1F4BA5"
-                        strokeWidth="1.2"
-                      />
-                      <text x="134" y="46" fill="#1F4BA5" fontSize="9.5" fontWeight="700">
-                        PROCESS &amp; PRODUCT LAYOUT
-                      </text>
-                      <rect x="138" y="60" width="46" height="26" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
-                      <rect x="198" y="60" width="46" height="26" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
-                      <rect x="138" y="96" width="46" height="26" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
-                      <rect x="198" y="96" width="46" height="26" fill="#FEE2E2" stroke="#C8102E" strokeWidth="1" />
-
-                      {/* Warehouse */}
-                      <rect
-                        x="276"
-                        y="24"
-                        width="60"
-                        height="162"
-                        fill="#FEF2F2"
-                        stroke="#C8102E"
-                        strokeWidth="1.2"
-                      />
-                      <text x="282" y="46" fill="#C8102E" fontSize="9" fontWeight="700">
-                        WAREHOUSE
-                      </text>
-                      <text x="282" y="62" fill="#334155" fontSize="9">
-                        Produk
-                      </text>
-                      <text x="282" y="74" fill="#334155" fontSize="9">
-                        Jadi
                       </text>
 
                       {/* Storage II */}
                       <rect
-                        x="24"
-                        y="112"
-                        width="82"
-                        height="74"
+                        x="28"
+                        y="122"
+                        width="104"
+                        height="80"
                         fill="#F1F5F9"
                         stroke="#64748B"
-                        strokeWidth="1"
+                        strokeWidth="1.2"
                       />
-                      <text x="34" y="134" fill="#334155" fontSize="9" fontWeight="600">
+                      <text x="80" y="146" textAnchor="middle" fill="#334155" fontSize="9.5" fontWeight="700">
                         STORAGE II
                       </text>
-                      <text x="34" y="148" fill="#64748B" fontSize="8">
-                        Komponen Penunjang
+                      <text x="80" y="164" textAnchor="middle" fill="#64748B" fontSize="8.5">
+                        Komponen
+                      </text>
+                      <text x="80" y="177" textAnchor="middle" fill="#64748B" fontSize="8.5">
+                        Penunjang
                       </text>
 
-                      {/* Flow Path */}
+                      {/* Main Production Line */}
+                      <rect
+                        x="150"
+                        y="28"
+                        width="164"
+                        height="130"
+                        fill="#F8FAFC"
+                        stroke="#1F4BA5"
+                        strokeWidth="1.2"
+                      />
+                      <text x="232" y="48" textAnchor="middle" fill="#1F4BA5" fontSize="9.5" fontWeight="700">
+                        PROCESS &amp; PRODUCT
+                      </text>
+                      <text x="232" y="61" textAnchor="middle" fill="#1F4BA5" fontSize="9.5" fontWeight="700">
+                        LAYOUT
+                      </text>
+                      <rect x="166" y="74" width="58" height="28" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
+                      <rect x="240" y="74" width="58" height="28" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
+                      <rect x="166" y="114" width="58" height="28" fill="#DBEAFE" stroke="#1F4BA5" strokeWidth="1" />
+                      <rect x="240" y="114" width="58" height="28" fill="#FEE2E2" stroke="#C8102E" strokeWidth="1" />
+
+                      {/* Warehouse */}
+                      <rect
+                        x="334"
+                        y="28"
+                        width="78"
+                        height="174"
+                        fill="#FEF2F2"
+                        stroke="#C8102E"
+                        strokeWidth="1.2"
+                      />
+                      <text x="373" y="52" textAnchor="middle" fill="#C8102E" fontSize="9" fontWeight="700">
+                        WAREHOUSE
+                      </text>
+                      <text x="373" y="72" textAnchor="middle" fill="#334155" fontSize="9">
+                        Produk
+                      </text>
+                      <text x="373" y="85" textAnchor="middle" fill="#334155" fontSize="9">
+                        Jadi
+                      </text>
+
+                      {/* Flow Paths */}
                       <path
-                        d="M 106 60 L 124 60 M 260 109 L 276 109"
+                        d="M 132 68 L 150 68 M 132 140 L 150 140 M 314 93 L 334 93"
                         stroke="#C8102E"
                         strokeWidth="2"
                       />
-                      <text x="124" y="162" fill="#1F4BA5" fontSize="9" fontWeight="600">
+
+                      {/* Bottom Caption */}
+                      <text x="232" y="185" textAnchor="middle" fill="#1F4BA5" fontSize="9.5" fontWeight="600">
                         Minimalis · Efektif · Minimasi OMH
                       </text>
                     </svg>
