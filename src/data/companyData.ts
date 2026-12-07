@@ -187,17 +187,17 @@ export const HISTORY_CONTENT = {
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: 'prestasi-1-2013',
-    year: '2013',
-    fullDate: '23 Juni 2013',
-    title: 'Best Facility and Workplace Excellence Award 2013',
-    subtitle: 'Certificate of Appreciation',
+    id: 'prestasi-1-2014',
+    year: '2014',
+    fullDate: '12 Januari 2014',
+    title: 'Optimalisasi Sistem Material Handling Terbaik',
+    subtitle: 'Sertifikat Penghargaan',
     location: 'Gowa, Sulawesi Selatan',
-    signatories: [{ name: 'Chris Evans', role: 'PT Mitra Sukses' }],
+    signatories: [{ name: 'Morgan Oey', role: 'Ketua Penyelenggara' }],
     summary:
-      'Penghargaan apresiasi atas keunggulan perancangan tata letak fasilitas dan lingkungan kerja industri yang efektif dan terstruktur.',
-    imageUrl: '/assets/aistudio/sertifikat_orange_8436437d.png',
-    accentTheme: 'gold-amber',
+      'Apresiasi untuk perusahaan yang sukses menekan biaya material handling dan mempercepat aliran material melalui desain sistem pemindahan yang efisien.',
+    imageUrl: '/assets/aistudio/image_c117fc83.png',
+    accentTheme: 'blue-gold',
   },
   {
     id: 'prestasi-2-2015',
