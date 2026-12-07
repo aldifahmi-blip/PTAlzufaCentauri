@@ -5,9 +5,10 @@ import { ASSETS, COMPANY_INFO, NAV_ITEMS, PageId } from '../data/companyData';
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
+  onOpenContact: () => void;
 }
 
-export function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export function Navbar({ currentPage, onNavigate, onOpenContact }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleSelect = (page: PageId) => {
@@ -15,12 +16,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     setMobileOpen(false);
   };
 
-  const handleContactScroll = () => {
+  const handleContactOpen = () => {
     setMobileOpen(false);
-    const footerEl = document.getElementById('kontak-footer');
-    if (footerEl) {
-      footerEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    onOpenContact();
   };
 
   return (
@@ -76,7 +74,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={handleContactScroll}
+            onClick={handleContactOpen}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-white bg-[#1F4BA5] hover:bg-[#163880] rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
           >
             Kontak Kami
@@ -126,7 +124,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <div className="pt-2 mt-2 border-t border-slate-100">
               <button
                 type="button"
-                onClick={handleContactScroll}
+                onClick={handleContactOpen}
                 className="w-full min-h-[44px] px-4 py-2 text-sm font-semibold text-white bg-[#1F4BA5] hover:bg-[#163880] rounded transition-colors duration-150"
               >
                 Kontak Kami

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { PageId } from './data/companyData';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ContactModal } from './components/ContactModal';
 import { HomePage } from './pages/HomePage';
 import { HistoryPage } from './pages/HistoryPage';
 import { AchievementsPage } from './pages/AchievementsPage';
@@ -25,6 +26,7 @@ function getInitialPage(): PageId {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(getInitialPage);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -49,10 +51,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
-      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        onOpenContact={() => setContactOpen(true)}
+      />
 
       <main className="flex-1">
-        {currentPage === 'utama' && <HomePage onNavigate={handleNavigate} />}
+        {currentPage === 'utama' && (
+          <HomePage
+            onNavigate={handleNavigate}
+            onOpenContact={() => setContactOpen(true)}
+          />
+        )}
         {currentPage === 'sejarah' && <HistoryPage />}
         {currentPage === 'prestasi' && <AchievementsPage />}
         {currentPage === 'pendiri' && <FoundersPage />}
@@ -60,6 +71,11 @@ export default function App() {
       </main>
 
       <Footer onNavigate={handleNavigate} />
+
+      <ContactModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+      />
     </div>
   );
 }

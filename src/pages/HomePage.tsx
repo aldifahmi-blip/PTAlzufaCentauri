@@ -1,68 +1,107 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { ASSETS, COMPANY_INFO, HOME_CONTENT, PageId } from '../data/companyData';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
+  onOpenContact: () => void;
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({ onNavigate, onOpenContact }: HomePageProps) {
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative bg-white border-b border-slate-200 blueprint-grid">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left Dominant Focal Content */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="bg-white border border-slate-200 rounded p-2.5 shadow-xs shrink-0">
-                  <img
-                    src={ASSETS.logo}
-                    alt="Logo resmi PT Alzufa Centauri"
-                    referrerPolicy="no-referrer"
-                    className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
-                  />
-                </div>
-                <div className="text-xs sm:text-sm text-slate-600 font-medium">
-                  <span>{COMPANY_INFO.specialty}</span>
-                  <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
-                  <span>{COMPANY_INFO.city}</span>
-                </div>
-              </div>
+      {/* Centered Hero Section */}
+      <section className="relative bg-white border-b border-slate-200 blueprint-grid overflow-hidden">
+        {/* Subtle Architectural Corner Frames */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none absolute inset-0 max-w-6xl mx-auto"
+        >
+          <span className="absolute top-6 left-6 w-6 h-6 border-t-2 border-l-2 border-[#1F4BA5]/25" />
+          <span className="absolute top-6 right-6 w-6 h-6 border-t-2 border-r-2 border-[#1F4BA5]/25" />
+          <span className="absolute bottom-6 left-6 w-6 h-6 border-b-2 border-l-2 border-[#1F4BA5]/25" />
+          <span className="absolute bottom-6 right-6 w-6 h-6 border-b-2 border-r-2 border-[#1F4BA5]/25" />
+        </div>
 
-              <div className="space-y-4">
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1F4BA5] leading-[1.08] [text-wrap:balance]">
-                  {COMPANY_INFO.name}
-                </h1>
-                <p className="text-xl sm:text-2xl font-medium text-slate-900 leading-snug max-w-xl">
-                  &ldquo;{COMPANY_INFO.tagline}&rdquo;
-                </p>
-                <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-                  Berfokus pada pengembangan, perbaikan, dan perancangan tata letak fasilitas industri berbasis analisis data serta pembuatan template 2D (AutoCAD) dan 3D (SketchUp) untuk optimalisasi area kerja dan minimasi ongkos material handling (OMH).
-                </p>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sejarah')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#1F4BA5] hover:bg-[#163880] text-white text-sm font-semibold rounded transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
-                >
-                  <span>Pelajari Sejarah Kami</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('struktur')}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold rounded transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
-                >
-                  <span>Lihat Struktur Organisasi</span>
-                </button>
-              </div>
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+          <div className="flex flex-col items-center text-center">
+            {/* Large Centered Company Logo */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-6">
+              <img
+                src={ASSETS.logo}
+                alt="Logo resmi PT Alzufa Centauri"
+                referrerPolicy="no-referrer"
+                className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 object-contain"
+              />
             </div>
 
-            {/* Right Architectural Blueprint Showcase Card */}
-            <div className="lg:col-span-5 flex">
+            {/* Welcome Kicker */}
+            <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#C8102E] mb-2">
+              SELAMAT DATANG DI
+            </p>
+
+            {/* Primary Display Brand Title */}
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-[#1F4BA5] leading-[1.06] [text-wrap:balance]">
+              {COMPANY_INFO.name}
+            </h1>
+
+            {/* Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('sejarah')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#1F4BA5] hover:bg-[#163880] text-white text-sm font-semibold rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
+              >
+                <span>Pelajari Sejarah Kami</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('struktur')}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
+              >
+                <span>Lihat Struktur Organisasi</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-[#FEF2F2] text-[#C8102E] border border-[#C8102E]/40 text-sm font-semibold rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>Kontak Kami</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bagian Profil Singkat & Skematik Tata Letak */}
+      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold tracking-wider text-[#C8102E]">
+                  PROFIL SINGKAT PERUSAHAAN
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+                  {HOME_CONTENT.welcomeTitle}
+                </h2>
+              </div>
+
+              <p className="text-lg font-medium text-slate-900 leading-relaxed">
+                {HOME_CONTENT.welcomeLead}
+              </p>
+              {HOME_CONTENT.welcomeBody.map((paragraph, idx) => (
+                <p key={idx} className="text-base text-slate-600 leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            {/* Architectural Blueprint Showcase Card */}
+            <div className="lg:col-span-6 flex">
               <div className="w-full bg-white border border-slate-200 rounded p-6 sm:p-8 flex flex-col justify-between shadow-xs">
                 <div className="space-y-5">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -202,33 +241,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Bagian Selamat Datang */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-5 space-y-3">
-              <p className="text-xs font-semibold tracking-wider text-[#C8102E]">
-                PROFIL SINGKAT PERUSAHAAN
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-                {HOME_CONTENT.welcomeTitle}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-lg font-medium text-slate-900 leading-relaxed">
-                {HOME_CONTENT.welcomeLead}
-              </p>
-              {HOME_CONTENT.welcomeBody.map((paragraph, idx) => (
-                <p key={idx} className="text-base text-slate-600 leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
             </div>
           </div>
         </div>
