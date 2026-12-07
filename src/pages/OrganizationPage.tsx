@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
-import { DIVISION_HEADS } from '../data/companyData';
+import { DIVISION_HEADS, DivisionHead } from '../data/companyData';
 import { OrgChartDiagram, StaffProfileGraphic } from '../components/VisualAssets';
+import { StaffDetailModal } from '../components/StaffDetailModal';
 
 export function OrganizationPage() {
   const [zoom, setZoom] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [selectedStaff, setSelectedStaff] = useState<DivisionHead | null>(null);
 
   const handleZoomIn = () => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))));
   const handleZoomOut = () => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))));
@@ -172,7 +174,7 @@ export function OrganizationPage() {
               Daftar 8 Kepala Divisi
             </h2>
             <p className="text-sm text-slate-600">
-              Data delapan kepala divisi PT Alzufa Centauri sesuai struktur operasional perusahaan.
+              Data delapan kepala divisi PT Alzufa Centauri sesuai struktur operasional perusahaan. Klik foto untuk melihat biodata singkat.
             </p>
           </div>
 
@@ -202,12 +204,19 @@ export function OrganizationPage() {
                       className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
                     >
                       <td className="py-2.5 px-4">
-                        <img
-                          src={head.photoUrl}
-                          alt={`Foto ${head.name}, ${head.roleTitle}`}
-                          referrerPolicy="no-referrer"
-                          className="w-12 h-14 object-cover object-top rounded border border-slate-200 bg-slate-100"
-                        />
+                        <button
+                          type="button"
+                          onClick={() => setSelectedStaff(head)}
+                          aria-label={`Lihat biodata ${head.name}`}
+                          className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5] cursor-pointer"
+                        >
+                          <img
+                            src={head.photoUrl}
+                            alt={`Foto ${head.name}, ${head.roleTitle}`}
+                            referrerPolicy="no-referrer"
+                            className="w-12 h-14 object-cover object-top rounded border border-slate-200 bg-slate-100 group-hover:border-[#1F4BA5] group-hover:ring-2 group-hover:ring-[#1F4BA5]/25 transition-all"
+                          />
+                        </button>
                       </td>
                       <td className="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">
                         {head.name}
@@ -239,9 +248,15 @@ export function OrganizationPage() {
             </h2>
           </div>
 
-          <StaffProfileGraphic />
+          <StaffProfileGraphic onSelectHead={setSelectedStaff} />
         </div>
       </section>
+
+      <StaffDetailModal
+        staff={selectedStaff}
+        onClose={() => setSelectedStaff(null)}
+        onSelect={setSelectedStaff}
+      />
     </div>
   );
 }

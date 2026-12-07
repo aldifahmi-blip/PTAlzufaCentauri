@@ -1,4 +1,4 @@
-import { AchievementItem, DIVISION_HEADS, FOUNDERS } from '../data/companyData';
+import { AchievementItem, DIVISION_HEADS, DivisionHead, FOUNDERS } from '../data/companyData';
 
 /**
  * Bespoke certificate visual matching the 5 exact awards from the PDF proposal
@@ -326,7 +326,11 @@ export function OrgChartDiagram() {
 /**
  * Staff Profile Directory Visual matching Tabel 2.2 Profil Staff PT Alzufa Centauri
  */
-export function StaffProfileGraphic() {
+export function StaffProfileGraphic({
+  onSelectHead,
+}: {
+  onSelectHead?: (head: DivisionHead) => void;
+}) {
   return (
     <div className="bg-white border border-slate-200 rounded p-6 sm:p-8 space-y-6">
       <div className="border-b border-slate-200 pb-4">
@@ -335,7 +339,7 @@ export function StaffProfileGraphic() {
             Profil Staff Perusahaan PT Alzufa Centauri
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            Delapan kepala divisi lintas disiplin Teknik Industri, Administrasi Bisnis, dan Informatika.
+            Delapan kepala divisi lintas disiplin Teknik Industri, Administrasi Bisnis, dan Informatika. Klik foto untuk melihat biodata singkat.
           </p>
         </div>
       </div>
@@ -347,13 +351,21 @@ export function StaffProfileGraphic() {
             className="bg-[#F8FAFC] border border-slate-200 rounded p-4 flex flex-col justify-between space-y-3"
           >
             <div className="flex items-center gap-3">
-              {/* Real Portrait Photo from Tabel 2.2 */}
-              <img
-                src={head.photoUrl}
-                alt={`Foto ${head.name}, ${head.roleTitle}`}
-                referrerPolicy="no-referrer"
-                className="w-12 h-14 rounded object-cover object-top border border-slate-200 bg-slate-100 shrink-0"
-              />
+              {/* Clickable Portrait Photo from Tabel 2.2 */}
+              <button
+                type="button"
+                onClick={() => onSelectHead?.(head)}
+                aria-label={`Lihat biodata singkat ${head.name}`}
+                title={`Klik untuk melihat biodata ${head.name}`}
+                className="group relative shrink-0 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F4BA5]"
+              >
+                <img
+                  src={head.photoUrl}
+                  alt={`Foto ${head.name}, ${head.roleTitle}`}
+                  referrerPolicy="no-referrer"
+                  className="w-12 h-14 rounded object-cover object-top border border-slate-200 bg-slate-100 group-hover:border-[#1F4BA5] group-hover:ring-2 group-hover:ring-[#1F4BA5]/25 transition-all"
+                />
+              </button>
 
               <div className="min-w-0 space-y-0.5">
                 <p className="font-display text-base font-bold text-slate-900 leading-tight truncate">
@@ -369,9 +381,18 @@ export function StaffProfileGraphic() {
               <p className="text-xs text-slate-600 leading-relaxed">
                 {head.jobSummary}
               </p>
-              <p className="text-[11px] font-medium text-slate-500">
-                Pendidikan: <span className="text-slate-800">{head.education}</span>
-              </p>
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <p className="text-[11px] font-medium text-slate-500 truncate">
+                  Pendidikan: <span className="text-slate-800">{head.education}</span>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onSelectHead?.(head)}
+                  className="text-[11px] font-semibold text-[#1F4BA5] hover:text-[#C8102E] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  Biodata
+                </button>
+              </div>
             </div>
           </div>
         ))}

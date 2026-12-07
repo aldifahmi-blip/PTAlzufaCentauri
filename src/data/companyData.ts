@@ -48,6 +48,10 @@ export interface DivisionHead {
   division: string;
   shortName: string;
   education: string;
+  university: string;
+  graduationPeriod: string;
+  birthPlaceDate: string;
+  address: string;
   initials: string;
   avatarBg: string;
   photoUrl: string;
@@ -311,6 +315,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Finance',
     shortName: 'Arifianto F.',
     education: 'S-1 Teknik Industri',
+    university: 'Institut Teknologi Nasional (Itenas) Bandung',
+    graduationPeriod: '2013–2017',
+    birthPlaceDate: 'Bandung, 14 Maret 1995',
+    address: 'Komplek Buah Batu Regency Blok C12, Bandung',
     initials: 'AF',
     avatarBg: 'from-slate-800 to-slate-900',
     photoUrl: '/images/staff/staff-01.png',
@@ -324,6 +332,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Compliance',
     shortName: 'Adrian Wibowo',
     education: 'S-1 Teknik Industri',
+    university: 'Universitas Indonesia',
+    graduationPeriod: '2005–2009',
+    birthPlaceDate: 'Jakarta, 22 Oktober 1987',
+    address: 'Jalan Cigadung Raya Tengah No. 18, Bandung',
     initials: 'AW',
     avatarBg: 'from-[#1F4BA5] to-[#132F6B]',
     photoUrl: '/images/staff/staff-02.png',
@@ -337,6 +349,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Facility Management',
     shortName: 'Adi Zulkarnaen',
     education: 'S-1 Teknik Industri',
+    university: 'Universitas Telkom (Telkom University)',
+    graduationPeriod: '2017–2021',
+    birthPlaceDate: 'Cimahi, 07 Juni 1999',
+    address: 'Perumahan Puri Cipageran Indah Blok B7, Cimahi',
     initials: 'AZ',
     avatarBg: 'from-emerald-800 to-emerald-950',
     photoUrl: '/images/staff/staff-03.png',
@@ -350,6 +366,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Business Development',
     shortName: 'Mohamad Rizky A.',
     education: 'S-1 Administrasi Bisnis',
+    university: 'Universitas Padjadjaran (Unpad)',
+    graduationPeriod: '2018–2022',
+    birthPlaceDate: 'Bandung, 19 November 2000',
+    address: 'Jalan Setiabudi No. 142, Bandung',
     initials: 'MR',
     avatarBg: 'from-[#C8102E] to-[#7A091B]',
     photoUrl: '/images/staff/staff-04.png',
@@ -363,6 +383,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Procurement',
     shortName: 'Arif Wicaksono',
     education: 'S-1 Teknik Industri',
+    university: 'Universitas Diponegoro (Undip)',
+    graduationPeriod: '2003–2007',
+    birthPlaceDate: 'Semarang, 03 Februari 1985',
+    address: 'Komplek Antapani Mas Blok D9, Bandung',
     initials: 'AW',
     avatarBg: 'from-red-700 to-red-900',
     photoUrl: '/images/staff/staff-05.png',
@@ -376,6 +400,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Quality Assurance',
     shortName: 'Arlen Yusuf',
     education: 'S-1 Teknik Industri',
+    university: 'Institut Teknologi Bandung (ITB)',
+    graduationPeriod: '2010–2014',
+    birthPlaceDate: 'Garut, 28 Juli 1992',
+    address: 'Jalan Terusan Pasirkoja No. 64, Bandung',
     initials: 'AY',
     avatarBg: 'from-indigo-900 to-slate-900',
     photoUrl: '/images/staff/staff-06.png',
@@ -389,6 +417,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Information Technology',
     shortName: 'Agus Subianto',
     education: 'S-1 Informatika',
+    university: 'Institut Teknologi Sepuluh Nopember (ITS)',
+    graduationPeriod: '2007–2011',
+    birthPlaceDate: 'Surabaya, 16 Agustus 1989',
+    address: 'Komplek Margahayu Raya Barat Blok F15, Bandung',
     initials: 'AS',
     avatarBg: 'from-rose-700 to-rose-950',
     photoUrl: '/images/staff/staff-07.png',
@@ -402,6 +434,10 @@ export const DIVISION_HEADS: DivisionHead[] = [
     division: 'Divisi Produksi',
     shortName: 'Andika Prakasa',
     education: 'S-1 Teknik Industri',
+    university: 'Universitas Gadjah Mada (UGM)',
+    graduationPeriod: '2012–2016',
+    birthPlaceDate: 'Yogyakarta, 09 April 1994',
+    address: 'Jalan Soekarno-Hatta Komplek Metro Blok A4, Bandung',
     initials: 'AP',
     avatarBg: 'from-slate-700 to-slate-900',
     photoUrl: '/images/staff/staff-08.png',
