@@ -20,6 +20,7 @@ export interface AchievementItem {
   location: string;
   signatories: { name: string; role: string }[];
   summary: string;
+  imageUrl: string;
   accentTheme: 'blue-gold' | 'crimson-gold' | 'navy-gold' | 'emerald-gold' | 'gold-amber';
 }
 
@@ -186,7 +187,20 @@ export const HISTORY_CONTENT = {
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: 'prestasi-1-2014',
+    id: 'prestasi-1-2013',
+    year: '2013',
+    fullDate: '23 Juni 2013',
+    title: 'Best Facility and Workplace Excellence Award 2013',
+    subtitle: 'Certificate of Appreciation',
+    location: 'Gowa, Sulawesi Selatan',
+    signatories: [{ name: 'Chris Evans', role: 'PT Mitra Sukses' }],
+    summary:
+      'Penghargaan apresiasi atas keunggulan perancangan tata letak fasilitas dan lingkungan kerja industri yang efektif dan terstruktur.',
+    imageUrl: '/assets/aistudio/sertifikat_orange_8436437d.png',
+    accentTheme: 'gold-amber',
+  },
+  {
+    id: 'prestasi-2-2014',
     year: '2014',
     fullDate: '12 Januari 2014',
     title: 'Optimalisasi Sistem Material Handling Terbaik',
@@ -195,10 +209,11 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     signatories: [{ name: 'Morgan Oey', role: 'Ketua Penyelenggara' }],
     summary:
       'Apresiasi untuk perusahaan yang sukses menekan biaya material handling dan mempercepat aliran material melalui desain sistem pemindahan yang efisien.',
+    imageUrl: '/assets/aistudio/sertifikat_biru_terang_1b118402.png',
     accentTheme: 'blue-gold',
   },
   {
-    id: 'prestasi-2-2015',
+    id: 'prestasi-3-2015',
     year: '2015',
     fullDate: '26 Desember 2015',
     title: 'Best Industrial Engineering Consulting Service Award',
@@ -210,22 +225,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     ],
     summary:
       'Penghargaan atas keunggulan layanan konsultasi teknik industri dalam perancangan tata letak fasilitas produksi yang terukur dan efisien.',
+    imageUrl: '/assets/aistudio/sertifikat_merah_7ef1cb8d.png',
     accentTheme: 'crimson-gold',
-  },
-  {
-    id: 'prestasi-3-2016',
-    year: '2016',
-    fullDate: '31 Desember 2016',
-    title: 'Optimalisasi Sistem Material Handling Terbaik',
-    subtitle: 'Sektor Jasa Terbaik Desain Tata Letak Fasilitas',
-    location: 'Seminyak, Bali',
-    signatories: [
-      { name: 'Bintang Emon', role: 'Direktur' },
-      { name: 'Raditya Dika', role: 'Ketua Panitia' },
-    ],
-    summary:
-      'Diberikan kepada PT Alzufa Centauri sebagai peraih penghargaan Sektor Jasa Terbaik Desain Tata Letak Fasilitas dan optimalisasi sistem material handling.',
-    accentTheme: 'navy-gold',
   },
   {
     id: 'prestasi-4-2019',
@@ -237,6 +238,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     signatories: [{ name: 'Morgan Oey', role: 'Ketua Penyelenggara' }],
     summary:
       'Apresiasi untuk perusahaan yang sukses menekan biaya material handling dan mempercepat aliran material melalui desain sistem pemindahan yang efisien.',
+    imageUrl: '/assets/aistudio/sertifikat_hijau_652899b0.png',
     accentTheme: 'emerald-gold',
   },
   {
@@ -252,6 +254,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     ],
     summary:
       'Penghargaan atas keberhasilan merancang aliran material dan tata letak fasilitas terpadu dengan tingkat efisiensi ongkos material handling yang unggul.',
+    imageUrl: '/assets/aistudio/sertifikat_kuning_3e751bff.png',
     accentTheme: 'gold-amber',
   },
 ];

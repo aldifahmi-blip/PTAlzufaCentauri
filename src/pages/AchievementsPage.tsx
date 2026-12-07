@@ -41,7 +41,7 @@ export function AchievementsPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <div className="max-w-3xl space-y-4">
             <p className="text-xs sm:text-sm font-medium text-[#C8102E] tabular-nums">
-              Rekam Jejak Penghargaan · 2014 – 2025
+              Rekam Jejak Penghargaan · 2013 – 2025
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#1F4BA5] [text-wrap:balance]">
               Prestasi Perusahaan

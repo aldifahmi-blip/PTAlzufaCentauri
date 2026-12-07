@@ -1,7 +1,7 @@
 import { AchievementItem, DIVISION_HEADS, DivisionHead, FOUNDERS } from '../data/companyData';
 
 /**
- * Bespoke certificate visual matching the 5 exact awards from the PDF proposal
+ * Real certificate visual using the exact certificate image assets provided by the company
  */
 export function CertificateGraphic({
   achievement,
@@ -10,193 +10,22 @@ export function CertificateGraphic({
   achievement: AchievementItem;
   compact?: boolean;
 }) {
-  const themeStyles: Record<
-    AchievementItem['accentTheme'],
-    { border: string; ribbon: string; titleColor: string; sealBorder: string }
-  > = {
-    'blue-gold': {
-      border: 'border-[#1F4BA5]',
-      ribbon: 'bg-[#1F4BA5]',
-      titleColor: 'text-[#1F4BA5]',
-      sealBorder: 'border-amber-500 bg-amber-50 text-amber-700',
-    },
-    'crimson-gold': {
-      border: 'border-[#C8102E]',
-      ribbon: 'bg-[#C8102E]',
-      titleColor: 'text-[#C8102E]',
-      sealBorder: 'border-amber-600 bg-amber-50 text-amber-800',
-    },
-    'navy-gold': {
-      border: 'border-[#0F172A]',
-      ribbon: 'bg-[#0F172A]',
-      titleColor: 'text-[#1F4BA5]',
-      sealBorder: 'border-amber-500 bg-amber-50 text-amber-700',
-    },
-    'emerald-gold': {
-      border: 'border-emerald-800',
-      ribbon: 'bg-emerald-800',
-      titleColor: 'text-emerald-900',
-      sealBorder: 'border-amber-500 bg-amber-50 text-amber-700',
-    },
-    'gold-amber': {
-      border: 'border-amber-700',
-      ribbon: 'bg-amber-700',
-      titleColor: 'text-amber-800',
-      sealBorder: 'border-amber-600 bg-amber-50 text-amber-800',
-    },
-  };
-
-  const theme = themeStyles[achievement.accentTheme];
-
   return (
     <div
-      className={`relative w-full bg-white border border-slate-200 overflow-hidden select-none ${
-        compact ? 'aspect-[4/3]' : 'aspect-[4/3] max-h-[72vh]'
+      className={`relative w-full bg-white border-b border-slate-200 overflow-hidden select-none flex items-center justify-center ${
+        compact ? 'aspect-[3/2]' : 'bg-white'
       }`}
     >
-      {/* Decorative corner ribbons matching PDF certificate aesthetic */}
-      <div
-        className={`absolute top-0 left-0 w-16 h-16 sm:w-24 sm:h-24 -translate-x-1/2 -translate-y-1/2 rotate-45 ${theme.ribbon} opacity-90 pointer-events-none`}
+      <img
+        src={achievement.imageUrl}
+        alt={`Sertifikat ${achievement.title} - ${achievement.location}, ${achievement.fullDate}`}
+        referrerPolicy="no-referrer"
+        className={
+          compact
+            ? 'w-full h-full object-contain bg-white'
+            : 'w-full h-auto max-h-[74vh] object-contain bg-white'
+        }
       />
-      <div
-        className={`absolute bottom-0 right-0 w-16 h-16 sm:w-24 sm:h-24 translate-x-1/2 translate-y-1/2 rotate-45 ${theme.ribbon} opacity-90 pointer-events-none`}
-      />
-
-      {/* Outer formal certificate frame */}
-      <div className={`absolute inset-2.5 sm:inset-3.5 border-2 ${theme.border} pointer-events-none`} />
-      <div className="absolute inset-4 sm:inset-5 border border-amber-500/40 pointer-events-none" />
-
-      <div
-        className={`relative h-full flex flex-col justify-between items-center text-center ${
-          compact ? 'p-5 sm:p-6' : 'p-8 sm:p-12'
-        }`}
-      >
-        {/* Top Certificate Header */}
-        <div className="space-y-0.5">
-          <p
-            className={`font-display font-bold tracking-[0.2em] text-slate-900 ${
-              compact ? 'text-sm sm:text-base' : 'text-2xl sm:text-3xl'
-            }`}
-          >
-            SERTIFIKAT
-          </p>
-          <p
-            className={`font-semibold tracking-widest text-amber-700 ${
-              compact ? 'text-[9px]' : 'text-xs sm:text-sm'
-            }`}
-          >
-            PENGHARGAAN
-          </p>
-        </div>
-
-        {/* Center Recipient & Award */}
-        <div className="space-y-1 sm:space-y-2.5 max-w-lg">
-          <p className={`text-slate-500 ${compact ? 'text-[10px]' : 'text-xs sm:text-sm'}`}>
-            Dengan bangga dipersembahkan kepada:
-          </p>
-          <p
-            className={`font-display font-bold tracking-tight ${theme.titleColor} ${
-              compact ? 'text-lg sm:text-xl' : 'text-2xl sm:text-4xl'
-            }`}
-          >
-            PT Alzufa Centauri
-          </p>
-          <p
-            className={`font-semibold text-slate-900 leading-snug ${
-              compact ? 'text-[11px] sm:text-xs line-clamp-2' : 'text-base sm:text-lg'
-            }`}
-          >
-            {achievement.title}
-          </p>
-          {achievement.subtitle !== 'Sertifikat Penghargaan' && (
-            <p
-              className={`text-slate-700 font-medium ${
-                compact ? 'text-[10px] truncate' : 'text-xs sm:text-sm'
-              }`}
-            >
-              {achievement.subtitle}
-            </p>
-          )}
-          <p
-            className={`text-slate-500 font-medium tabular-nums ${
-              compact ? 'text-[10px]' : 'text-xs sm:text-sm'
-            }`}
-          >
-            {achievement.location} · {achievement.fullDate}
-          </p>
-        </div>
-
-        {/* Bottom Signatories & Official Gold Seal */}
-        <div className="w-full flex items-end justify-between gap-2 pt-2 border-t border-slate-200/80">
-          <div className="flex-1 text-left">
-            {achievement.signatories[0] && (
-              <div>
-                <p
-                  className={`font-semibold text-slate-800 ${
-                    compact ? 'text-[9px]' : 'text-xs'
-                  }`}
-                >
-                  {achievement.signatories[0].name}
-                </p>
-                <p className={`text-slate-500 ${compact ? 'text-[8px]' : 'text-[11px]'}`}>
-                  {achievement.signatories[0].role}
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div
-            className={`shrink-0 rounded-full border-2 flex flex-col items-center justify-center ${
-              theme.sealBorder
-            } ${compact ? 'w-10 h-10' : 'w-16 h-16 sm:w-18 sm:h-18'}`}
-          >
-            <span
-              className={`font-display font-bold tabular-nums leading-none ${
-                compact ? 'text-[11px]' : 'text-sm sm:text-base'
-              }`}
-            >
-              {achievement.year}
-            </span>
-            <span
-              className={`font-semibold leading-none mt-0.5 ${
-                compact ? 'text-[7px]' : 'text-[9px]'
-              }`}
-            >
-              AZC
-            </span>
-          </div>
-
-          <div className="flex-1 text-right">
-            {achievement.signatories[1] ? (
-              <div>
-                <p
-                  className={`font-semibold text-slate-800 ${
-                    compact ? 'text-[9px]' : 'text-xs'
-                  }`}
-                >
-                  {achievement.signatories[1].name}
-                </p>
-                <p className={`text-slate-500 ${compact ? 'text-[8px]' : 'text-[11px]'}`}>
-                  {achievement.signatories[1].role}
-                </p>
-              </div>
-            ) : (
-              <div>
-                <p
-                  className={`font-semibold text-slate-800 ${
-                    compact ? 'text-[9px]' : 'text-xs'
-                  }`}
-                >
-                  {achievement.location}
-                </p>
-                <p className={`text-slate-500 ${compact ? 'text-[8px]' : 'text-[11px]'}`}>
-                  Lokasi Acara
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
