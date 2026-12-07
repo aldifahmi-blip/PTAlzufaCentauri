@@ -247,18 +247,13 @@ export function OrgChartDiagram() {
   return (
     <div className="min-w-[960px] bg-white p-8 sm:p-10 blueprint-grid relative">
       {/* Header banner inside diagram */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-8">
-        <div>
-          <p className="font-display text-lg font-bold text-[#1F4BA5] tracking-tight">
-            Struktur Organisasi PT Alzufa Centauri
-          </p>
-          <p className="text-xs text-slate-500">
-            Konsultan Perancangan Tata Letak Fasilitas · Kabupaten Bandung, Jawa Barat
-          </p>
-        </div>
-        <span className="text-xs font-mono tabular-nums text-slate-500">
-          2 Pimpinan · 8 Divisi Perusahaan
-        </span>
+      <div className="border-b border-slate-200 pb-4 mb-8">
+        <p className="font-display text-lg font-bold text-[#1F4BA5] tracking-tight">
+          Struktur Organisasi PT Alzufa Centauri
+        </p>
+        <p className="text-xs text-slate-500">
+          Konsultan Perancangan Tata Letak Fasilitas · Kabupaten Bandung, Jawa Barat
+        </p>
       </div>
 
       {/* Vertical Executive Hierarchy: Direktur Utama -> Wakil Direktur Utama -> 8 Divisi */}
@@ -309,11 +304,8 @@ export function OrgChartDiagram() {
               className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-6 bg-[#1F4BA5]"
             />
 
-            <div className="w-full h-full bg-white border border-slate-300 rounded p-3 text-center shadow-xs hover:border-[#1F4BA5] transition-colors flex flex-col justify-between min-h-[126px]">
-              <div className="space-y-1">
-                <p className="text-[10px] font-mono tabular-nums font-semibold text-[#C8102E]">
-                  {head.no}
-                </p>
+            <div className="w-full h-full bg-white border border-slate-300 rounded p-3 text-center shadow-xs hover:border-[#1F4BA5] transition-colors flex flex-col justify-between min-h-[110px]">
+              <div className="flex-1 flex items-center justify-center">
                 <p className="text-[11px] font-bold text-[#1F4BA5] leading-snug">
                   {head.division}
                 </p>
