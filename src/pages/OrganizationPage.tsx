@@ -3,6 +3,7 @@ import { Maximize2, Minimize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { DIVISION_HEADS, DivisionHead } from '../data/companyData';
 import { OrgChartDiagram, StaffProfileGraphic } from '../components/VisualAssets';
 import { StaffDetailModal } from '../components/StaffDetailModal';
+import { HologramPageBackdrop } from '../components/HologramBackdrop';
 
 export function OrganizationPage() {
   const [zoom, setZoom] = useState(1);
@@ -14,18 +15,20 @@ export function OrganizationPage() {
   const handleReset = () => setZoom(1);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="relative bg-gradient-to-b from-[#061126] via-[#08193A] to-[#0D2454]">
+      <HologramPageBackdrop />
+
       {/* Page Header */}
-      <section className="bg-white border-b border-slate-200 blueprint-grid">
+      <section className="relative z-10 border-b border-blue-400/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs sm:text-sm font-medium text-[#C8102E]">
+            <p className="text-xs sm:text-sm font-medium text-sky-300">
               Tata Kelola &amp; Kepemimpinan Divisi
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#1F4BA5] [text-wrap:balance]">
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white [text-wrap:balance] drop-shadow-[0_2px_16px_rgba(37,99,235,0.35)]">
               Struktur Organisasi Perusahaan
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed">
               PT Alzufa Centauri dipimpin oleh Direktur Utama (Aldi Fahmi) dan Wakil Direktur Utama (Zulfikar) yang membawahi delapan divisi fungsional guna memastikan setiap unit kerja berjalan terarah dan selaras dengan tujuan perusahaan.
             </p>
           </div>
@@ -33,20 +36,26 @@ export function OrganizationPage() {
       </section>
 
       {/* Interactive Zoomable Organization Chart */}
-      <section className="py-14 sm:py-16 border-b border-slate-200">
+      <section
+        className={
+          isExpanded
+            ? 'relative z-50 py-14 sm:py-16 border-b border-blue-400/20'
+            : 'relative z-10 py-14 sm:py-16 border-b border-blue-400/20'
+        }
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
                 Bagan Struktur Organisasi
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-blue-100/85">
                 Gunakan kontrol perbesaran untuk meninjau detail bagan struktur organisasi perusahaan.
               </p>
             </div>
 
             {/* Zoom Toolbar */}
-            <div className="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded p-1.5 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-1.5 bg-white border border-blue-200/30 rounded p-1.5 self-start sm:self-auto shadow-sm">
               <button
                 type="button"
                 onClick={handleZoomOut}
@@ -57,7 +66,7 @@ export function OrganizationPage() {
               >
                 <ZoomOut className="w-4 h-4" />
               </button>
-              <span className="px-2 text-xs font-mono tabular-nums font-semibold text-slate-700 min-w-[3.25rem] text-center">
+              <span className="px-2.5 py-1 bg-blue-50 border border-blue-100 rounded font-display text-sm font-bold tabular-nums text-[#1F4BA5] min-w-[3.5rem] text-center select-none">
                 {Math.round(zoom * 100)}%
               </span>
               <button
@@ -105,7 +114,7 @@ export function OrganizationPage() {
             className={
               isExpanded
                 ? 'fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs p-4 sm:p-8 flex flex-col'
-                : 'bg-white border border-slate-200 rounded overflow-hidden'
+                : 'bg-white border border-blue-200/30 rounded-lg overflow-hidden shadow-[0_18px_46px_rgba(3,10,28,0.45)]'
             }
           >
             {isExpanded && (
@@ -122,7 +131,7 @@ export function OrganizationPage() {
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-mono tabular-nums font-semibold px-2">
+                  <span className="px-2.5 py-1 bg-blue-50 border border-blue-100 rounded font-display text-sm font-bold tabular-nums text-[#1F4BA5] min-w-[3.5rem] text-center select-none">
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
@@ -164,21 +173,21 @@ export function OrganizationPage() {
       </section>
 
       {/* Tabel 8 Kepala Divisi */}
-      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
+      <section className="relative z-10 py-14 sm:py-16 border-b border-blue-400/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-[#C8102E]">
+            <p className="text-xs font-semibold tracking-wider text-sky-300">
               DIREKTORI KEPEMIMPINAN
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               Daftar 8 Kepala Divisi
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-blue-100/85">
               Data delapan kepala divisi PT Alzufa Centauri sesuai struktur operasional perusahaan. Klik foto untuk melihat biodata singkat.
             </p>
           </div>
 
-          <div className="border border-slate-200 rounded overflow-hidden">
+          <div className="bg-white border border-blue-200/30 rounded-lg overflow-hidden shadow-[0_18px_46px_rgba(3,10,28,0.45)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -237,18 +246,20 @@ export function OrganizationPage() {
       </section>
 
       {/* Profil Staff */}
-      <section className="py-14 sm:py-16 bg-[#F8FAFC]">
+      <section className="relative z-10 py-14 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-[#C8102E]">
+            <p className="text-xs font-semibold tracking-wider text-sky-300">
               PROFIL STAFF PERUSAHAAN
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               Profil Staff &amp; Tugas Divisi
             </h2>
           </div>
 
-          <StaffProfileGraphic onSelectHead={setSelectedStaff} />
+          <div className="rounded-lg shadow-[0_18px_46px_rgba(3,10,28,0.45)]">
+            <StaffProfileGraphic onSelectHead={setSelectedStaff} />
+          </div>
         </div>
       </section>
 

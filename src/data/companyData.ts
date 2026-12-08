@@ -177,7 +177,7 @@ export const HISTORY_CONTENT = {
           'Kontras terlihat pada panah biru secara vertikal ke atas sebagai tanda perkembangan PT Alzufa Centauri yang melambangkan semangat tak terkalahkan karena mengarah ke puncak, sekaligus menunjukkan dinamika kemajuan berkelanjutan.',
       },
       {
-        element: 'Kombinasi Warna Biru (#1F4BA5) dan Merah (#C8102E)',
+        element: 'Kombinasi Warna Biru dan Merah',
         meaning:
           'Perpaduan warna biru yang tenang dan merah yang berenergi menegaskan bahwa perusahaan ini tidak hanya terstruktur dan dapat dipercaya, tetapi juga memiliki visi kuat serta dorongan untuk terus maju menghadapi tantangan.',
       },

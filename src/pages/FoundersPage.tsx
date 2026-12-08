@@ -1,20 +1,23 @@
 import { FOUNDERS } from '../data/companyData';
 import { FounderPlaceholderAvatar } from '../components/VisualAssets';
+import { HologramPageBackdrop } from '../components/HologramBackdrop';
 
 export function FoundersPage() {
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="relative bg-gradient-to-b from-[#061126] via-[#08193A] to-[#0D2454]">
+      <HologramPageBackdrop />
+
       {/* Page Header */}
-      <section className="bg-white border-b border-slate-200 blueprint-grid">
+      <section className="relative z-10 border-b border-blue-400/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs sm:text-sm font-medium text-[#C8102E]">
+            <p className="text-xs sm:text-sm font-medium text-sky-300">
               Profil Pendiri · PT Alzufa Centauri
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#1F4BA5] [text-wrap:balance]">
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white [text-wrap:balance] drop-shadow-[0_2px_16px_rgba(37,99,235,0.35)]">
               Pendiri Perusahaan
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed">
               PT Alzufa Centauri didirikan oleh dua praktisi Teknik Industri lulusan Itenas Bandung dan Universitas Indonesia yang berkomitmen menghadirkan solusi tata letak minimalis tetapi efektif.
             </p>
           </div>
@@ -22,13 +25,13 @@ export function FoundersPage() {
       </section>
 
       {/* Two Founder Cards */}
-      <section className="py-14 sm:py-16">
+      <section className="relative z-10 py-14 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {FOUNDERS.map((founder) => (
               <article
                 key={founder.id}
-                className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col"
+                className="bg-white border border-blue-200/30 rounded-lg overflow-hidden flex flex-col shadow-[0_18px_46px_rgba(3,10,28,0.45)]"
               >
                 {/* Top Split: Portrait + Primary Identity */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 border-b border-slate-200">

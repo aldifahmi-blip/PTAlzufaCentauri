@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { ACHIEVEMENTS, AchievementItem } from '../data/companyData';
 import { CertificateGraphic } from '../components/VisualAssets';
+import { HologramPageBackdrop } from '../components/HologramBackdrop';
 
 export function AchievementsPage() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -35,18 +36,20 @@ export function AchievementsPage() {
   }, [selectedIndex, handleClose, handlePrev, handleNext]);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="relative bg-gradient-to-b from-[#061126] via-[#08193A] to-[#0D2454]">
+      <HologramPageBackdrop />
+
       {/* Page Header */}
-      <section className="bg-white border-b border-slate-200 blueprint-grid">
+      <section className="relative z-10 border-b border-blue-400/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs sm:text-sm font-medium text-[#C8102E] tabular-nums">
+            <p className="text-xs sm:text-sm font-medium text-sky-300 tabular-nums">
               Rekam Jejak Penghargaan · 2014 – 2025
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#1F4BA5] [text-wrap:balance]">
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white [text-wrap:balance] drop-shadow-[0_2px_16px_rgba(37,99,235,0.35)]">
               Prestasi Perusahaan
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed">
               Penghargaan yang diraih PT Alzufa Centauri atas keberhasilan optimalisasi sistem material handling, desain aliran material, dan konsultasi tata letak fasilitas industri. Klik kartu sertifikat untuk memperbesar tampilan.
             </p>
           </div>
@@ -54,13 +57,13 @@ export function AchievementsPage() {
       </section>
 
       {/* Grid Kartu Sertifikat */}
-      <section className="py-14 sm:py-16">
+      <section className="relative z-10 py-14 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {ACHIEVEMENTS.map((item, idx) => (
               <article
                 key={item.id}
-                className="bg-white border border-slate-200 rounded overflow-hidden flex flex-col justify-between transition-shadow duration-150 hover:shadow-md"
+                className="bg-white border border-blue-200/30 rounded-lg overflow-hidden flex flex-col justify-between shadow-[0_18px_46px_rgba(3,10,28,0.45)] transition-shadow duration-150 hover:shadow-[0_22px_54px_rgba(37,99,235,0.28)]"
               >
                 <div>
                   {/* Clickable Certificate Thumbnail */}
