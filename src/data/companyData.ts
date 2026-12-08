@@ -61,7 +61,7 @@ export interface DivisionHead {
 
 export const ASSETS = {
   logo: '/assets/aistudio/logo-azc_55d887c9.png',
-  aldiPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_21.29.04_964c9d2b.jpeg',
+  aldiPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_10.40.16_3239eb0f.jpeg',
   zulfikarPhoto: '/assets/aistudio/image_5dc0e621.png',
 } as const;
 
